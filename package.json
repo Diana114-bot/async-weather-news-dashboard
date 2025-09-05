@@ -2,11 +2,12 @@
   "name": "weather-api",
   "version": "1.0.0",
   "main": "index.js",
- "scripts": {
-  "start:callbacks": "ts-node src/callbacks.ts",
-  "start:promises": "ts-node src/promises.ts",
-  "start:async": "ts-node src/asyncAwait.ts"
-},
+  "scripts": {
+     "dev": "ts-node-dev src/callbackVersion.ts",
+     "callback": "ts-node src/callbackVersion.ts",
+    "start:promises": "ts-node src/promises.ts",
+    "start:async": "ts-node src/asyncAwait.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@types/node": "^24.3.1",
     "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.2"
   }
 }
