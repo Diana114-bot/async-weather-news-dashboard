@@ -5,7 +5,7 @@
   "scripts": {
      "dev": "ts-node-dev src/callbackVersion.ts",
      "callback": "ts-node src/callbackVersion.ts",
-    "start:promises": "ts-node src/promises.ts",
+   "promise": "ts-node src/promiseVersion.ts",
     "start:async": "ts-node src/asyncAwait.ts"
   },
   "keywords": [],

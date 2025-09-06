@@ -1,6 +1,6 @@
 import { fetchData } from "./utils/fetch";
 
-const weatherURL = "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true";
+const weatherURL = "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true&timezone=auto";
 const newsURL = "https://dummyjson.com/posts";
 
 function getWeatherAndNews() {
