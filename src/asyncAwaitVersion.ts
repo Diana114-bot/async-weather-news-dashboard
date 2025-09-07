@@ -1,4 +1,5 @@
 import { fetchData } from "./utils/fetch";
+import { handleError } from "./utils/errorHandler";
 
 const weatherURL =
   "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true&timezone=auto";
@@ -43,7 +44,7 @@ async function main() {
     ]);
     console.log("\nPromise.race() first resolved:", firstResult);
   } catch (err) {
-    console.error(" Error in async/await version:", err);
+     handleError("Weather API", err);
   }
 }
 

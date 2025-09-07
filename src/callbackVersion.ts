@@ -1,4 +1,5 @@
 import { fetchData } from "./utils/fetch";
+import { handleError } from "./utils/errorHandler";
 
 const weatherURL = "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true&timezone=auto";
 const newsURL = "https://dummyjson.com/posts";
@@ -7,8 +8,10 @@ function getWeatherAndNews() {
   console.log("Fetching weather...");
 
   fetchData(weatherURL, (err, weatherData) => {
-    if (err) return console.error("Weather error:", err);
-
+    if (err) {
+  handleError("Weather API", err);
+  return;
+}
     console.log("Weather data:", weatherData.current_weather);
 
     console.log("Fetching news...");
