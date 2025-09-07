@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
   "callback": "ts-node src/callbackVersion.ts",
-  "promise": "ts-node src/promisesVersion.ts",
+  "promise": "ts-node src/promiseVersion.ts",
   "async": "ts-node src/asyncAwaitVersion.ts"
 },
   "keywords": [],

@@ -1,6 +1,8 @@
 import { fetchData } from "./utils/fetch";
+import { handleError } from "./utils/errorHandler";
 
-const weatherURL = "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true&timezone=auto";
+const weatherURL =
+  "https://api.open-meteo.com/v1/forecast?latitude=-26.2&longitude=28.0&current_weather=true&timezone=auto";
 const newsURL = "https://dummyjson.com/posts";
 
 
@@ -13,7 +15,6 @@ function fetchDataPromise(url: string): Promise<any> {
   });
 }
 
-
 fetchDataPromise(weatherURL)
   .then((weatherData) => {
     console.log("Weather data:", weatherData.current_weather);
@@ -25,10 +26,9 @@ fetchDataPromise(weatherURL)
   })
   .then((post) => {
     console.log("Detailed post:", post);
-    console.log("✅ All data fetched with Promises (chained)");
+    console.log("All data fetched with Promises (chained)");
   })
-  .catch((err) => console.error("Error:", err));
-
+  .catch((err) => handleError("Promise Chain", err));
 
 Promise.all([fetchDataPromise(weatherURL), fetchDataPromise(newsURL)])
   .then(([weatherData, newsData]) => {
@@ -36,11 +36,10 @@ Promise.all([fetchDataPromise(weatherURL), fetchDataPromise(newsURL)])
     console.log("Weather:", weatherData.current_weather);
     console.log("Top news headline:", newsData.posts[0].title);
   })
-  .catch((err) => console.error("Promise.all() error:", err));
-
+  .catch((err) => handleError("Promise.all", err));
 
 Promise.race([fetchDataPromise(weatherURL), fetchDataPromise(newsURL)])
   .then((firstResult) => {
     console.log("Promise.race() first resolved:", firstResult);
   })
-  .catch((err) => console.error("Promise.race() error:", err));
+  .catch((err) => handleError("Promise.race", err));
