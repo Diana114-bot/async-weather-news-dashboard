@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-     "dev": "ts-node-dev src/callbackVersion.ts",
-     "callback": "ts-node src/callbackVersion.ts",
-   "promise": "ts-node src/promiseVersion.ts",
-    "start:async": "ts-node src/asyncAwait.ts"
-  },
+  "callback": "ts-node src/callbackVersion.ts",
+  "promise": "ts-node src/promiseVersion.ts",
+  "async": "ts-node src/asyncAwaitVersion.ts"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
